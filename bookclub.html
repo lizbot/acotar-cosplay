@@ -270,6 +270,141 @@ a:hover { color: var(--fg); }
   font-style: italic;
 }
 
+/* ---- Book boxes ---- */
+.books-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding-block: 52px;
+}
+
+.section-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.books-heading {
+  font-size: 1.45rem;
+  margin-bottom: 8px;
+}
+
+.books-sub {
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 20px 20px;
+  text-decoration: none;
+  color: var(--fg);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  gap: 10px;
+}
+
+.book-card:hover {
+  background: var(--card-hover);
+  border-color: var(--border-hi);
+  color: var(--fg);
+  transform: translateY(-2px);
+}
+
+.book-card-series {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+  align-self: flex-start;
+}
+
+.book-card-series.acotar  { color: var(--night-soft);  border-color: var(--night);  background: var(--night-bg); }
+.book-card-series.tog     { color: var(--tog-soft, #e09050); border-color: var(--tog, #c87030); background: var(--tog-bg, rgba(200,112,48,0.12)); }
+.book-card-series.cc      { color: var(--cc-soft, #80a0e8);  border-color: var(--cc, #4070c8);  background: var(--cc-bg, rgba(64,112,200,0.12)); }
+
+.book-card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 0;
+}
+
+.book-card-desc {
+  font-size: 0.88rem;
+  color: var(--fg-muted);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.book-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 8px 16px;
+  border: 1px solid var(--night);
+  border-radius: 999px;
+  background: var(--night-bg);
+  color: var(--night-soft);
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  align-self: flex-start;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.book-card:hover .book-card-cta {
+  background: var(--card-hover);
+  border-color: var(--night-soft);
+}
+
+.book-card-skeleton {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  height: 180px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.books-aff {
+  font-size: 0.78rem;
+  color: var(--fg-dim);
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .books-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .books-section { padding-block: 36px; }
+  .books-heading { font-size: 1.2rem; }
+}
+
 /* ---- Footer ---- */
 footer {
   background: var(--surface);
@@ -363,6 +498,21 @@ footer a:hover { color: var(--night-soft); }
   </div>
 </div>
 
+<!-- ==================== BOOK BOXES ==================== -->
+<section class="books-section" id="book-boxes" aria-labelledby="books-heading">
+  <div class="inner">
+    <div class="section-eyebrow">Pick Up the Series</div>
+    <h2 class="books-heading" id="books-heading">Get the Box Sets</h2>
+    <p class="books-sub">New to the worlds? Each of these sets gets you the full story in one go.</p>
+    <div class="books-grid" id="books-grid">
+      <div class="book-card-skeleton"></div>
+      <div class="book-card-skeleton"></div>
+      <div class="book-card-skeleton"></div>
+    </div>
+    <p class="books-aff">Amazon links may be affiliate links &mdash; this site earns a small commission at no extra cost to you.</p>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -373,6 +523,35 @@ footer a:hover { color: var(--night-soft); }
 </footer>
 
 <script>
+const SERIES_CLASS = { 'ACOTAR': 'acotar', 'Throne of Glass': 'tog', 'Crescent City': 'cc' };
+const SERIES_LABEL = { 'ACOTAR': 'ACOTAR', 'Throne of Glass': 'Throne of Glass', 'Crescent City': 'Crescent City' };
+
+async function loadBookBoxes() {
+  const grid = document.getElementById('books-grid');
+  if (!grid) return;
+  try {
+    const res = await fetch('data/catalog.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('catalog unavailable');
+    const data = await res.json();
+    const boxes = Array.isArray(data.book_boxes) ? data.book_boxes : [];
+    if (!boxes.length) { grid.hidden = true; return; }
+    grid.innerHTML = boxes.map(box => {
+      const cls = SERIES_CLASS[box.series] || 'acotar';
+      const label = SERIES_LABEL[box.series] || box.series;
+      return `<a class="book-card" href="${box.url}" rel="sponsored noopener noreferrer" target="_blank">
+        <span class="book-card-series ${cls}">${label}</span>
+        <h3 class="book-card-title">${box.name}</h3>
+        ${box.description ? `<p class="book-card-desc">${box.description}</p>` : ''}
+        <span class="book-card-cta">Shop on Amazon ↗</span>
+      </a>`;
+    }).join('');
+  } catch {
+    grid.innerHTML = '<p style="color:var(--fg-muted);font-size:.9rem">Book links temporarily unavailable.</p>';
+  }
+}
+
+loadBookBoxes();
+
 function revealSlides() {
   document.getElementById('spoiler-gate').hidden = true;
   document.getElementById('slides-section').hidden = false;

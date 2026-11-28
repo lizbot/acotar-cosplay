@@ -1,4 +1,30 @@
 {
+  "book_boxes": [
+    {
+      "id": "recPrfNCEPQM0A22s",
+      "name": "A Court of Thorns and Roses Box Set",
+      "series": "ACOTAR",
+      "url": "https://link.amazon/B049pj7EE",
+      "description": "The complete A Court of Thorns and Roses series — all five books in one box set.",
+      "order": 1
+    },
+    {
+      "id": "recG6cNMROtH6sWii",
+      "name": "Throne of Glass Box Set",
+      "series": "Throne of Glass",
+      "url": "https://link.amazon/B0ha5ofxA",
+      "description": "The complete Throne of Glass series — all eight books in one box set.",
+      "order": 2
+    },
+    {
+      "id": "recCd7uzGwgCG0kST",
+      "name": "Crescent City Box Set",
+      "series": "Crescent City",
+      "url": "https://link.amazon/B08YoMaZZ",
+      "description": "The complete Crescent City series box set.",
+      "order": 3
+    }
+  ],
   "characters": [
     {
       "id": "recxsb6W3PITdXS2v",

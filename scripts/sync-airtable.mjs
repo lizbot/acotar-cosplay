@@ -7,7 +7,7 @@ import { enrichProductImages } from './product-images.mjs';
 
 export const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const BASE = 'appIz7MXzOMLY5z9x';
-export const TABLES = { Characters: 'tblMxh0L8Newiw8Ca', Looks: 'tbli25xwQ7Ne7IxI8', Products: 'tblZAEek8kW9QrP3y' };
+export const TABLES = { Characters: 'tblMxh0L8Newiw8Ca', Looks: 'tbli25xwQ7Ne7IxI8', Products: 'tblZAEek8kW9QrP3y', BookBoxes: 'tblTwUPnP3SVpN4Xq' };
 
 export async function readAirtable(token, { fetchImpl = fetch, pause = delay, base = BASE } = {}) {
   if (!token?.trim()) throw new Error('Missing AIRTABLE_TOKEN. Add the read-only token to .env, or use npm run build:snapshot to preview saved content.');
@@ -60,6 +60,6 @@ export const isMain = url => process.argv[1] && url === pathToFileURL(resolve(pr
 if (isMain(import.meta.url)) {
   try {
     const data = await syncCatalog();
-    console.log(`Saved published Airtable content: ${data.characters.length} characters, ${data.characters.reduce((n, c) => n + c.looks.length, 0)} looks.`);
+    console.log(`Saved published Airtable content: ${data.characters.length} characters, ${data.characters.reduce((n, c) => n + c.looks.length, 0)} looks, ${data.book_boxes.length} book boxes.`);
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }

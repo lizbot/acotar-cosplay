@@ -15,6 +15,14 @@ export function publicCatalog(raw) {
   for (const table of ['Characters', 'Looks', 'Products']) {
     if (!Array.isArray(raw[table])) throw new Error(`Missing ${table} records; refusing an incomplete export.`);
   }
+  const book_boxes = [];
+  if (Array.isArray(raw.BookBoxes)) {
+    for (const { id, fields: f } of raw.BookBoxes) {
+      if (choice(f.Status) !== 'Published' || !text(f.Name) || !usableURL(f['Affiliate URL'])) continue;
+      book_boxes.push({ id, name: text(f.Name), series: choice(f.Series), url: text(f['Affiliate URL']), description: text(f.Description), order: sortOrder(f['Sort Order']) });
+    }
+    book_boxes.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.name.localeCompare(b.name));
+  }
   const characters = new Map();
   for (const { id, fields: f } of raw.Characters) {
     if (choice(f.Status) !== 'Published' || !text(f.Name)) continue;
@@ -42,5 +50,5 @@ export function publicCatalog(raw) {
     for (const look of character.looks) look.products.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
     if (character.looks.length) result.push(character);
   }
-  return { characters: result };
+  return { characters: result, book_boxes };
 }
