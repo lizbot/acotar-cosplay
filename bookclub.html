@@ -270,6 +270,13 @@ a:hover { color: var(--fg); }
   font-style: italic;
 }
 
+.slides-fullscreen-link {
+  font-style: normal;
+  color: var(--night-soft);
+  white-space: nowrap;
+}
+.slides-fullscreen-link:hover { color: var(--fg); }
+
 /* ---- Book boxes ---- */
 .books-section {
   background: var(--surface);
@@ -488,11 +495,12 @@ footer a:hover { color: var(--night-soft); }
         <iframe
           src="https://docs.google.com/presentation/d/1Snh7F7CiwzqTYPh7nPs4sxEaqMpB3_pGKB6bHuJhl0A/embed?start=false&loop=false&delayms=3000"
           allowfullscreen
+          allow="fullscreen"
           title="ACOSH Book Club Presentation"
           loading="lazy">
         </iframe>
       </div>
-      <p class="slides-caption">Use the arrows inside the slides to navigate, or view full-screen.</p>
+      <p class="slides-caption">Use the arrows inside the slides to navigate. <a class="slides-fullscreen-link" href="https://docs.google.com/presentation/d/1Snh7F7CiwzqTYPh7nPs4sxEaqMpB3_pGKB6bHuJhl0A/present" target="_blank" rel="noopener">Open full screen ↗</a></p>
     </div>
 
   </div>
