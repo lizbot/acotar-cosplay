@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { ROOT, syncCatalog, isMain } from './sync-airtable.mjs';
 
-export const ASSETS = ['index.html', 'catalog.js', 'catalog.css', 'starfall-sky.js', 'starfall-sky.css'];
+export const ASSETS = ['index.html', 'bookclub.html', 'catalog.js', 'catalog.css', 'starfall-sky.js', 'starfall-sky.css'];
 export async function build({ root = ROOT, snapshot = false, token, fetchImpl, pause } = {}) {
   if (!snapshot) await syncCatalog({ root, token, fetchImpl, pause });
   const payload = JSON.parse(await readFile(resolve(root, 'data/catalog.json'), 'utf8'));
