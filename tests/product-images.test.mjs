@@ -54,7 +54,7 @@ test('caches repeated products and invalidates the cache when purchase URL chang
 });
 test('sync automatically adds metadata image to a published product with blank Thumbnail URL', async t => {
   const root = await temp(t); let index = 0;
-  const rows = [ [{id:'c',fields:{Name:'Feyre',Status:'Published'}}], [{id:'l',fields:{Name:'Look',Character:['c'],Status:'Published'}}], [{id:'p',fields:{Title:'Dress','Affiliate URL':pageURL,Looks:['l'],Status:'Published'}}] ];
+  const rows = [ [{id:'c',fields:{Name:'Feyre',Status:'Published'}}], [{id:'l',fields:{Name:'Look',Character:['c'],Status:'Published'}}], [{id:'p',fields:{Title:'Dress','Affiliate URL':pageURL,Looks:['l'],Status:'Published'}}], [] ];
   const data = await syncCatalog({ root, token:'test-private-token', pause:async()=>{}, fetchImpl:async()=>({ok:true,json:async()=>({records:rows[index++]})}), imageFetchImpl:async()=>htmlResponse(`<meta property="og:image" content="${image}">`) });
   assert.equal(p(data).imageUrl, image); assert.equal(p(JSON.parse(await readFile(join(root,'data/catalog.json'),'utf8'))).imageUrl,image);
 });
