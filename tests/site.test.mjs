@@ -7,7 +7,7 @@ import { publicCatalog } from '../scripts/catalog.mjs';
 import { readAirtable, syncCatalog, ROOT } from '../scripts/sync-airtable.mjs';
 import { build, ASSETS } from '../scripts/build.mjs';
 import { preview } from '../scripts/preview.mjs';
-const fixture = () => ({ Characters: [{ id: 'c', fields: { Name: 'Feyre', Status: 'Published' } }], Looks: [{ id: 'l', fields: { Name: 'Starfall', Character: ['c'], Status: 'Published' } }], Products: [{ id: 'p', fields: { Title: 'Gown', 'Affiliate URL': 'https://example.com/gown', Looks: ['l'], Status: 'Published' } }] });
+const fixture = () => ({ Characters: [{ id: 'c', fields: { Name: 'Feyre', Status: 'Published' } }], Looks: [{ id: 'l', fields: { Name: 'Starfall', Character: ['c'], Status: 'Published' } }], Products: [{ id: 'p', fields: { Title: 'Gown', 'Affiliate URL': 'https://example.com/gown', Looks: ['l'], Status: 'Published' } }], BookBoxes: [] });
 const product = data => data.characters[0].looks[0].products[0];
 async function temp(t) { const dir = await mkdtemp(join(tmpdir(), 'cosplay-')); t.after(() => rm(dir, { recursive: true, force: true })); return dir; }
 
@@ -34,7 +34,7 @@ test('reused products, linked-record formats and sort order are preserved', () =
   const looks = publicCatalog(raw).characters[0].looks; assert.equal(looks[0].name, 'High Lady'); assert.equal(looks[0].products.length, 1); assert.equal(looks[1].products.length, 1);
 });
 test('reader paginates and keeps token only in request headers', async () => {
-  const pages = [{ records: [{ id: 'one', fields: {} }], offset: 'next' }, { records: [{ id: 'two', fields: {} }] }, { records: [] }, { records: [] }]; const requests = [];
+  const pages = [{ records: [{ id: 'one', fields: {} }], offset: 'next' }, { records: [{ id: 'two', fields: {} }] }, { records: [] }, { records: [] }, { records: [] }]; const requests = [];
   const raw = await readAirtable('fake-private-token', { pause: async () => {}, fetchImpl: async (url, options) => { requests.push({ url: String(url), options }); return { ok: true, json: async () => pages.shift() }; } });
   assert.equal(raw.Characters.length, 2); assert.match(requests[1].url, /offset=next/); assert.ok(requests.every(r => !r.url.includes('fake-private-token') && r.options.headers.Authorization === 'Bearer fake-private-token'));
 });
@@ -45,12 +45,12 @@ test('failed live sync stops build and preserves the previous snapshot', async t
 });
 test('credential accidentally entered into a public field blocks export', async t => {
   const root = await temp(t), raw = fixture(); raw.Products[0].fields.Description = 'fake-private-token'; let index = 0;
-  await assert.rejects(syncCatalog({ root, token: 'fake-private-token', pause: async () => {}, fetchImpl: async () => ({ ok: true, json: async () => ({ records: raw[['Characters', 'Looks', 'Products'][index++]] }) }) }), /Credential detected/);
+  await assert.rejects(syncCatalog({ root, token: 'fake-private-token', pause: async () => {}, fetchImpl: async () => ({ ok: true, json: async () => ({ records: raw[['Characters', 'Looks', 'Products', 'BookBoxes'][index++]] }) }) }), /Credential detected/);
 });
 test('retryable read failures retry and do not partially export', async () => {
   let calls = 0;
   const result = await readAirtable('fake', { pause: async () => {}, fetchImpl: async () => ++calls === 1 ? { ok: false, status: 429 } : { ok: true, json: async () => ({ records: [] }) } });
-  assert.equal(calls, 4); assert.equal(result.Products.length, 0);
+  assert.equal(calls, 5); assert.equal(result.Products.length, 0);
 });
 test('static artifact is allowlisted; preview serves project subpaths without exposing secrets', async t => {
   const root = await temp(t); await mkdir(join(root, 'data'));
