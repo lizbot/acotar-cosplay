@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Club · A Court of Cosplay</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,opsz,wght@0,6..144,400;0,6..144,500;1,6..144,400&display=swap">
+<style>
+:root {
+  --bg:           #07040f;
+  --surface:      #100821;
+  --card:         #17103a;
+  --card-hover:   #1e1548;
+  --border:       #2c1c5a;
+  --border-hi:    #3e2b7c;
+  --fg:           #ece5f8;
+  --fg-muted:     #a090c0;
+  --fg-dim:       #5c4d7c;
+  --night:        #8860c8;
+  --night-soft:   #b090e0;
+  --night-bg:     rgba(136,96,200,0.12);
+  --gold:         #c8a050;
+  --gold-soft:    #e0c070;
+  --gold-bg:      rgba(200,160,80,0.12);
+  --warn:         #c87040;
+  --warn-soft:    #e09060;
+  --warn-bg:      rgba(200,112,64,0.14);
+  --warn-border:  rgba(200,112,64,0.45);
+  --shadow-sm:    0 1px 4px rgba(0,0,0,0.5);
+  --shadow-md:    0 4px 16px rgba(0,0,0,0.55);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.65;
+  padding-block: 0;
+}
+
+img { max-width: 100%; }
+
+h1, h2, h3, h4 {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 600;
+  text-wrap: balance;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+p { margin: 0; }
+a { color: var(--night-soft); text-decoration: none; }
+a:hover { color: var(--fg); }
+
+.inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---- Header ---- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 14px;
+}
+
+.site-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--fg);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.site-logo .logo-accent { color: var(--gold); }
+
+.back-link {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.back-link:hover { color: var(--night-soft); }
+
+/* ---- Hero ---- */
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero .inner {
+  text-align: center;
+  padding-block: 52px 44px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+  margin-bottom: 14px;
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--fg-muted);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ---- Spoiler gate ---- */
+.gate-wrap {
+  padding: 48px 0 60px;
+}
+
+.spoiler-gate {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 10px;
+  padding: 36px 32px;
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.gate-icon {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.gate-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  color: var(--warn-soft);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.gate-warnings {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gate-warnings li {
+  font-size: 0.95rem;
+  color: var(--fg-muted);
+  padding: 10px 16px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: left;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.gate-warnings li strong { color: var(--warn-soft); }
+.gate-warnings .warn-mark { flex-shrink: 0; margin-top: 2px; }
+
+.gate-note {
+  font-size: 0.85rem;
+  color: var(--fg-dim);
+  font-style: italic;
+  margin-bottom: 28px;
+}
+
+.reveal-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: var(--night-bg);
+  border: 1px solid var(--night);
+  border-radius: 6px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--night-soft);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.reveal-btn:hover {
+  background: var(--card-hover);
+  border-color: var(--night-soft);
+}
+
+/* ---- Slides embed ---- */
+#slides-section {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.slides-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 6px;
+  font-size: 0.84rem;
+  color: var(--warn-soft);
+  margin-bottom: 20px;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.slides-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+  box-shadow: var(--shadow-md);
+}
+
+.slides-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.slides-caption {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--fg-dim);
+  text-align: center;
+  font-style: italic;
+}
+
+/* ---- Footer ---- */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  margin-top: 64px;
+}
+
+footer .inner {
+  padding-block: 28px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--fg-dim);
+}
+
+footer .inner p + p { margin-top: 6px; }
+footer a { color: var(--fg-muted); }
+footer a:hover { color: var(--night-soft); }
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .hero .inner { padding-block: 32px 28px; }
+  .spoiler-gate { padding: 24px 18px; }
+  .gate-title { font-size: 0.95rem; }
+  .gate-warnings li { font-size: 0.88rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="site-logo" href="/">A Court of <span class="logo-accent">Cosplay</span></a>
+    <a class="back-link" href="/">← Costume Guides</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="inner">
+    <div class="hero-eyebrow">Bookish Cosplay Finds · Book Club</div>
+    <h1>ACOSH Discussion</h1>
+    <p class="hero-sub">Our book club presentation on the latest release in the SJM universe.</p>
+  </div>
+</section>
+
+<div class="gate-wrap">
+  <div class="inner">
+
+    <div class="spoiler-gate" id="spoiler-gate">
+      <div class="gate-icon">⚠️</div>
+      <div class="gate-title">Spoiler Warning</div>
+      <ul class="gate-warnings">
+        <li>
+          <span class="warn-mark">📖</span>
+          <span><strong>Full ACOSH spoilers.</strong> This presentation discusses the complete plot of the latest A Court of… book, including major reveals and endings.</span>
+        </li>
+        <li>
+          <span class="warn-mark">🌙</span>
+          <span><strong>Crescent City references.</strong> The presentation mentions characters, events, and connections from the Crescent City series.</span>
+        </li>
+        <li>
+          <span class="warn-mark">🔥</span>
+          <span><strong>Throne of Glass references.</strong> There are references to the Throne of Glass series, including character crossovers and lore.</span>
+        </li>
+      </ul>
+      <p class="gate-note">We recommend finishing ACOSH and ideally the Crescent City and Throne of Glass series before continuing.</p>
+      <button class="reveal-btn" onclick="revealSlides()">I've Read It — Show the Slides</button>
+    </div>
+
+    <div id="slides-section" hidden>
+      <div class="slides-banner">
+        <span>⚠️</span>
+        <span>Spoilers for ACOSH · Crescent City · Throne of Glass</span>
+      </div>
+      <div class="slides-wrapper">
+        <iframe
+          src="https://docs.google.com/presentation/d/1Snh7F7CiwzqTYPh7nPs4sxEaqMpB3_pGKB6bHuJhl0A/embed?start=false&loop=false&delayms=3000"
+          allowfullscreen
+          title="ACOSH Book Club Presentation"
+          loading="lazy">
+        </iframe>
+      </div>
+      <p class="slides-caption">Use the arrows inside the slides to navigate, or view full-screen.</p>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p>A Court of Cosplay &mdash; an unofficial fan guide</p>
+    <p>This site is not affiliated with, endorsed by, or sponsored by Sarah J. Maas or her publishers. All series names and characters are intellectual property of their respective owners.</p>
+  </div>
+</footer>
+
+<script>
+function revealSlides() {
+  document.getElementById('spoiler-gate').hidden = true;
+  document.getElementById('slides-section').hidden = false;
+  try { localStorage.setItem('bookclub-acosh-gate', '1'); } catch (_) {}
+}
+
+(function () {
+  try {
+    if (localStorage.getItem('bookclub-acosh-gate') === '1') revealSlides();
+  } catch (_) {}
+})();
+</script>
+
+</body>
+</html>
